@@ -1,0 +1,24 @@
+{
+  "name": "متجري",
+  "short_name": "متجري",
+  "description": "تطبيق المتجر الإلكتروني",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#f7f3ee",
+  "theme_color": "#1a1208",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

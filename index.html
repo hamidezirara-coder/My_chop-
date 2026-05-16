@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="theme-color" content="#1a1208"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="متجري"/>
+<link rel="manifest" href="manifest.json"/>
+<title>متجري</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+:root{
+  --bg:#f7f3ee;--surface:#fff;--card:#fff;--accent:#c8522a;--accent2:#e8a045;
+  --dark:#1a1208;--muted:#9a8f82;--border:#e8e0d5;--radius:16px;
+  --shadow:0 4px 24px rgba(26,18,8,0.10);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Tajawal',sans-serif;background:var(--bg);color:var(--dark);min-height:100vh}
+nav{background:var(--dark);padding:14px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 16px rgba(0,0,0,0.3)}
+.logo{font-size:1.4rem;font-weight:900;color:var(--accent2)}.logo span{color:var(--accent)}
+.cart-btn{background:var(--accent);border:none;border-radius:10px;padding:8px 16px;color:#fff;font-family:'Tajawal',sans-serif;font-weight:700;font-size:0.9rem;cursor:pointer;display:flex;align-items:center;gap:6px}
+.cart-count{background:var(--accent2);color:var(--dark);border-radius:50%;width:20px;height:20px;font-size:0.7rem;font-weight:900;display:flex;align-items:center;justify-content:center}
+.page{display:none;padding:20px 16px 80px}.page.active{display:block}
+.hero{background:linear-gradient(135deg,var(--dark) 0%,#3d2c10 100%);border-radius:var(--radius);padding:28px 22px;margin-bottom:22px}
+.hero h2{font-size:1.6rem;font-weight:900;color:#fff;line-height:1.3;margin-bottom:6px}
+.hero h2 span{color:var(--accent2)}.hero p{color:#b0a090;font-size:0.85rem;margin-bottom:18px}
+.hero-btn{background:var(--accent);border:none;border-radius:10px;padding:11px 24px;color:#fff;font-family:'Tajawal',sans-serif;font-weight:700;font-size:0.95rem;cursor:pointer}
+.search-input{width:100%;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:10px 14px;font-family:'Tajawal',sans-serif;font-size:0.9rem;color:var(--dark);outline:none;margin-bottom:14px}
+.search-input:focus{border-color:var(--accent)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat-btn{flex-shrink:0;padding:7px 16px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface);color:var(--muted);font-family:'Tajawal',sans-serif;font-size:0.82rem;cursor:pointer;white-space:nowrap}
+.cat-btn.active{background:var(--dark);border-color:var(--dark);color:var(--accent2);font-weight:700}
+.section-title{font-size:1.1rem;font-weight:800;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.prod-card{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--border)}
+.prod-img{width:100%;height:130px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:var(--bg)}
+.prod-body{padding:10px 12px 12px}
+.prod-name{font-size:0.88rem;font-weight:700;margin-bottom:3px;line-height:1.3}
+.prod-cat{font-size:0.7rem;color:var(--muted);margin-bottom:8px}
+.prod-footer{display:flex;align-items:center;justify-content:space-between}
+.prod-price{font-size:1rem;font-weight:900;color:var(--accent)}.prod-price span{font-size:0.65rem;font-weight:400;color:var(--muted)}
+.add-to-cart{background:var(--dark);border:none;border-radius:8px;width:32px;height:32px;color:var(--accent2);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.badge-new{background:var(--accent2);color:var(--dark);font-size:0.6rem;font-weight:900;padding:2px 7px;border-radius:20px;display:inline-block;margin-bottom:4px}
+.admin-section{background:var(--surface);border-radius:var(--radius);padding:16px;margin-bottom:16px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.admin-section h3{font-size:1rem;font-weight:800;margin-bottom:14px}
+.field{margin-bottom:10px}.field label{font-size:0.78rem;color:var(--muted);display:block;margin-bottom:4px;font-weight:600}
+.field input,.field select,.field textarea{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;font-family:'Tajawal',sans-serif;font-size:0.9rem;color:var(--dark);outline:none}
+.field input:focus,.field select:focus{border-color:var(--accent)}
+.emoji-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.emoji-opt{width:40px;height:40px;border-radius:8px;border:2px solid var(--border);background:var(--bg);font-size:1.4rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.emoji-opt.selected{border-color:var(--accent);background:#fff0eb}
+.save-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;padding:13px;color:#fff;font-family:'Tajawal',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;margin-top:4px}
+.prod-list-admin{display:flex;flex-direction:column;gap:10px}
+.admin-prod-item{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:10px 12px;border:1px solid var(--border)}
+.admin-prod-emoji{font-size:1.8rem;width:40px;text-align:center}
+.admin-prod-info{flex:1}.admin-prod-name{font-size:0.88rem;font-weight:700}
+.admin-prod-price{font-size:0.8rem;color:var(--accent);font-weight:700}.admin-prod-cat{font-size:0.7rem;color:var(--muted)}
+.del-prod-btn{background:#fff0eb;border:none;border-radius:8px;padding:6px 10px;color:var(--accent);cursor:pointer;font-size:0.9rem}
+.cart-items{display:flex;flex-direction:column;gap:10px;margin-bottom:20px}
+.cart-item{background:var(--surface);border-radius:var(--radius);padding:14px;display:flex;align-items:center;gap:12px;border:1px solid var(--border);box-shadow:var(--shadow)}
+.cart-emoji{font-size:2rem;width:48px;text-align:center}
+.cart-info{flex:1}.cart-name{font-size:0.9rem;font-weight:700;margin-bottom:2px}.cart-price{font-size:0.85rem;color:var(--accent);font-weight:700}
+.qty-row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.qty-btn{width:28px;height:28px;border-radius:6px;border:1.5px solid var(--border);background:var(--bg);color:var(--dark);font-size:1rem;cursor:pointer;display:flex;align-items:center;justify-content:center;font-weight:700}
+.qty-num{font-size:0.9rem;font-weight:700;min-width:20px;text-align:center}
+.remove-btn{background:#fff0eb;border:none;border-radius:8px;padding:8px;color:var(--accent);cursor:pointer;font-size:1rem}
+.order-summary{background:var(--dark);border-radius:var(--radius);padding:18px;color:#fff}
+.order-row{display:flex;justify-content:space-between;margin-bottom:8px;font-size:0.88rem;color:#b0a090}
+.order-row.total{color:#fff;font-size:1.05rem;font-weight:800;border-top:1px solid #3a2c18;padding-top:10px;margin-top:4px}
+.checkout-btn{width:100%;background:linear-gradient(135deg,var(--accent),var(--accent2));border:none;border-radius:10px;padding:14px;color:#fff;font-family:'Tajawal',sans-serif;font-weight:800;font-size:1rem;cursor:pointer;margin-top:14px}
+.empty-cart{text-align:center;padding:50px 0;color:var(--muted)}.empty-cart span{font-size:3rem;display:block;margin-bottom:10px}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--dark);display:flex;border-top:1px solid #3a2c18;z-index:100}
+.nav-item{flex:1;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;border:none;background:transparent;color:var(--muted);font-family:'Tajawal',sans-serif;font-size:0.65rem}
+.nav-item.active{color:var(--accent2)}.nav-icon{font-size:1.3rem}
+.success-msg{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(26,18,8,0.7);z-index:200;align-items:center;justify-content:center}
+.success-msg.show{display:flex}
+.success-box{background:#fff;border-radius:20px;padding:32px 24px;text-align:center;max-width:300px;margin:16px}
+.success-box span{font-size:3rem;display:block;margin-bottom:12px}
+.success-box h3{font-size:1.2rem;font-weight:900;margin-bottom:6px}
+.success-box p{font-size:0.85rem;color:var(--muted);margin-bottom:18px}
+.success-close{background:var(--accent);border:none;border-radius:10px;padding:11px 28px;color:#fff;font-family:'Tajawal',sans-serif;font-weight:700;cursor:pointer}
+/* PWA Install Banner */
+.install-banner{display:none;position:fixed;bottom:70px;left:12px;right:12px;background:var(--dark);border-radius:14px;padding:14px 16px;z-index:150;border:1px solid #3a2c18;box-shadow:0 8px 32px rgba(0,0,0,0.4);align-items:center;gap:12px}
+.install-banner.show{display:flex}
+.install-banner-text{flex:1;color:#fff;font-size:0.85rem;font-weight:600}
+.install-banner-text small{display:block;color:#b0a090;font-size:0.72rem;font-weight:400;margin-top:2px}
+.install-btn{background:var(--accent2);border:none;border-radius:8px;padding:8px 14px;color:var(--dark);font-family:'Tajawal',sans-serif;font-weight:800;font-size:0.82rem;cursor:pointer;white-space:nowrap}
+.close-banner{background:transparent;border:none;color:#6b7280;font-size:1.2rem;cursor:pointer;padding:4px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo"><span>م</span>تجري</div>
+  <button class="cart-btn" onclick="goPage('cart')">🛒 السلة <span class="cart-count" id="cart-count">0</span></button>
+</nav>
+
+<!-- PWA Install Banner -->
+<div class="install-banner" id="install-banner">
+  <div style="font-size:1.8rem">📲</div>
+  <div class="install-banner-text">
+    ثبّت التطبيق على هاتفك
+    <small>يعمل بدون إنترنت وبدون متصفح</small>
+  </div>
+  <button class="install-btn" id="install-btn">تثبيت</button>
+  <button class="close-banner" onclick="closeBanner()">✕</button>
+</div>
+
+<div class="page active" id="page-home">
+  <div class="hero">
+    <h2>تسوّق بذكاء<br/><span>أفضل الأسعار</span> 🔥</h2>
+    <p>آلاف المنتجات بين يديك</p>
+    <button class="hero-btn" onclick="document.getElementById('search').focus()">تصفّح الآن</button>
+  </div>
+  <input class="search-input" id="search" type="text" placeholder="🔍 ابحث عن منتج..." oninput="renderProducts()"/>
+  <div class="cats" id="cats"></div>
+  <div class="section-title">🛍 المنتجات</div>
+  <div class="grid" id="product-grid"></div>
+</div>
+
+<div class="page" id="page-cart">
+  <div class="section-title">🛒 سلة المشتريات</div>
+  <div id="cart-content"></div>
+</div>
+
+<div class="page" id="page-admin">
+  <div class="section-title">⚙️ إدارة المتجر</div>
+  <div class="admin-section">
+    <h3>➕ إضافة منتج جديد</h3>
+    <div class="field"><label>اسم المنتج</label><input type="text" id="a-name" placeholder="مثال: حذاء رياضي"/></div>
+    <div class="field"><label>السعر (ريال)</label><input type="number" id="a-price" placeholder="مثال: 120"/></div>
+    <div class="field"><label>الفئة</label>
+      <select id="a-cat">
+        <option>ملابس</option><option>إلكترونيات</option><option>طعام</option><option>أثاث</option><option>رياضة</option><option>أخرى</option>
+      </select>
+    </div>
+    <div class="field"><label>اختر أيقونة</label><div class="emoji-grid" id="emoji-grid"></div><input type="hidden" id="a-emoji" value="📦"/></div>
+    <div class="field"><label>الوصف (اختياري)</label><textarea id="a-desc" rows="2" placeholder="وصف قصير..."></textarea></div>
+    <button class="save-btn" onclick="addProduct()">💾 حفظ المنتج</button>
+  </div>
+  <div class="admin-section">
+    <h3>📦 المنتجات الحالية</h3>
+    <div class="prod-list-admin" id="admin-prod-list"></div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <button class="nav-item active" onclick="goPage('home')" id="nav-home"><span class="nav-icon">🏠</span>الرئيسية</button>
+  <button class="nav-item" onclick="goPage('cart')" id="nav-cart"><span class="nav-icon">🛒</span>السلة</button>
+  <button class="nav-item" onclick="goPage('admin')" id="nav-admin"><span class="nav-icon">⚙️</span>الإدارة</button>
+</div>
+
+<div class="success-msg" id="success-msg">
+  <div class="success-box">
+    <span>🎉</span><h3>تم الطلب بنجاح!</h3>
+    <p>شكراً لتسوّقك معنا، سيصلك طلبك قريباً.</p>
+    <button class="success-close" onclick="closeSuccess()">العودة للمتجر</button>
+  </div>
+</div>
+
+<script>
+// ── PWA Install ──
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-banner').classList.add('show');
+});
+document.getElementById('install-btn').addEventListener('click', async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  document.getElementById('install-banner').classList.remove('show');
+});
+function closeBanner(){ document.getElementById('install-banner').classList.remove('show'); }
+window.addEventListener('appinstalled', () => {
+  document.getElementById('install-banner').classList.remove('show');
+});
+
+// ── App Logic ──
+const defaultProducts=[
+  {id:1,name:'قميص قطني',price:85,cat:'ملابس',emoji:'👕',desc:'قميص مريح',isNew:true},
+  {id:2,name:'حذاء رياضي',price:220,cat:'رياضة',emoji:'👟',desc:'خفيف للجري',isNew:false},
+  {id:3,name:'سماعات لاسلكية',price:350,cat:'إلكترونيات',emoji:'🎧',desc:'صوت نقي',isNew:true},
+  {id:4,name:'برغر دجاج',price:35,cat:'طعام',emoji:'🍔',desc:'وجبة مقرمشة',isNew:false},
+  {id:5,name:'كرسي مريح',price:490,cat:'أثاث',emoji:'🪑',desc:'للمكتب',isNew:false},
+  {id:6,name:'ساعة ذكية',price:680,cat:'إلكترونيات',emoji:'⌚',desc:'تتبع نشاطك',isNew:true},
+  {id:7,name:'حقيبة يد',price:160,cat:'ملابس',emoji:'👜',desc:'جلد طبيعي',isNew:false},
+  {id:8,name:'كرة قدم',price:95,cat:'رياضة',emoji:'⚽',desc:'مقاس 5',isNew:false},
+];
+const emojis=['📦','👕','👟','🎧','🍔','🪑','⌚','👜','⚽','📱','💻','🎮','🧢','👗','🍕','🧸','🛋','🎒','💄','🧴','🍫','🥤','🎁','📷'];
+let products=JSON.parse(localStorage.getItem('shop_products')||'null')||defaultProducts;
+let cart=JSON.parse(localStorage.getItem('shop_cart')||'[]');
+let currentCat='الكل',selectedEmoji='📦';
+function save(){localStorage.setItem('shop_products',JSON.stringify(products));localStorage.setItem('shop_cart',JSON.stringify(cart))}
+function goPage(p){
+  document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.getElementById('nav-'+p).classList.add('active');
+  if(p==='cart')renderCart();if(p==='admin')renderAdmin();if(p==='home')renderProducts();
+}
+function renderCats(){
+  const cats=['الكل',...new Set(products.map(p=>p.cat))];
+  document.getElementById('cats').innerHTML=cats.map(c=>`<button class="cat-btn ${c===currentCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('');
+}
+function setCat(c){currentCat=c;renderCats();renderProducts()}
+function renderProducts(){
+  renderCats();
+  const q=document.getElementById('search').value.trim().toLowerCase();
+  let list=products;
+  if(currentCat!=='الكل')list=list.filter(p=>p.cat===currentCat);
+  if(q)list=list.filter(p=>p.name.toLowerCase().includes(q));
+  const grid=document.getElementById('product-grid');
+  if(!list.length){grid.innerHTML='<div style="grid-column:1/-1;text-align:center;color:#9a8f82;padding:30px 0">لا توجد منتجات 🔍</div>';return}
+  grid.innerHTML=list.map(p=>`
+    <div class="prod-card">
+      <div class="prod-img">${p.emoji}</div>
+      <div class="prod-body">
+        ${p.isNew?'<span class="badge-new">جديد</span>':''}
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-cat">${p.cat}</div>
+        <div class="prod-footer">
+          <div class="prod-price">${p.price} <span>ريال</span></div>
+          <button class="add-to-cart" onclick="addToCart(${p.id})">+</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function addToCart(id){
+  const p=products.find(x=>x.id===id);if(!p)return;
+  const ex=cart.find(x=>x.id===id);
+  if(ex)ex.qty++;else cart.push({...p,qty:1});
+  save();updateCartCount();
+}
+function updateCartCount(){document.getElementById('cart-count').textContent=cart.reduce((s,x)=>s+x.qty,0)}
+function changeQty(id,d){
+  const item=cart.find(x=>x.id===id);if(!item)return;
+  item.qty+=d;if(item.qty<=0)cart=cart.filter(x=>x.id!==id);
+  save();updateCartCount();renderCart();
+}
+function removeFromCart(id){cart=cart.filter(x=>x.id!==id);save();updateCartCount();renderCart()}
+function renderCart(){
+  const el=document.getElementById('cart-content');
+  if(!cart.length){el.innerHTML='<div class="empty-cart"><span>🛒</span>سلتك فارغة</div>';return}
+  const sub=cart.reduce((s,x)=>s+(x.price*x.qty),0),del=20,tot=sub+del;
+  el.innerHTML=`
+    <div class="cart-items">${cart.map(item=>`
+      <div class="cart-item">
+        <div class="cart-emoji">${item.emoji}</div>
+        <div class="cart-info">
+          <div class="cart-name">${item.name}</div>
+          <div class="cart-price">${item.price} ريال</div>
+          <div class="qty-row">
+            <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+            <span class="qty-num">${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+          </div>
+        </div>
+        <button class="remove-btn" onclick="removeFromCart(${item.id})">🗑</button>
+      </div>`).join('')}
+    </div>
+    <div class="order-summary">
+      <div class="order-row"><span>المجموع</span><span>${sub} ريال</span></div>
+      <div class="order-row"><span>التوصيل</span><span>${del} ريال</span></div>
+      <div class="order-row total"><span>الإجمالي</span><span>${tot} ريال</span></div>
+      <button class="checkout-btn" onclick="checkout()">✅ تأكيد الطلب</button>
+    </div>`;
+}
+function checkout(){cart=[];save();updateCartCount();document.getElementById('success-msg').classList.add('show')}
+function closeSuccess(){document.getElementById('success-msg').classList.remove('show');goPage('home')}
+function renderEmojiGrid(){
+  document.getElementById('emoji-grid').innerHTML=emojis.map(e=>`<button class="emoji-opt ${e===selectedEmoji?'selected':''}" onclick="selectEmoji('${e}')">${e}</button>`).join('');
+}
+function selectEmoji(e){selectedEmoji=e;document.getElementById('a-emoji').value=e;renderEmojiGrid()}
+function addProduct(){
+  const name=document.getElementById('a-name').value.trim();
+  const price=parseFloat(document.getElementById('a-price').value);
+  const cat=document.getElementById('a-cat').value;
+  const emoji=document.getElementById('a-emoji').value||'📦';
+  const desc=document.getElementById('a-desc').value.trim();
+  if(!name||!price){alert('يرجى إدخال الاسم والسعر');return}
+  products.unshift({id:Date.now(),name,price,cat,emoji,desc,isNew:true});
+  save();
+  document.getElementById('a-name').value='';document.getElementById('a-price').value='';document.getElementById('a-desc').value='';
+  renderAdmin();alert('✅ تم إضافة المنتج!');
+}
+function deleteProduct(id){
+  if(!confirm('حذف هذا المنتج؟'))return;
+  products=products.filter(p=>p.id!==id);cart=cart.filter(c=>c.id!==id);
+  save();updateCartCount();renderAdmin();
+}
+function renderAdmin(){
+  renderEmojiGrid();
+  const list=document.getElementById('admin-prod-list');
+  if(!products.length){list.innerHTML='<div style="color:#9a8f82;text-align:center;padding:20px">لا توجد منتجات</div>';return}
+  list.innerHTML=products.map(p=>`
+    <div class="admin-prod-item">
+      <div class="admin-prod-emoji">${p.emoji}</div>
+      <div class="admin-prod-info">
+        <div class="admin-prod-name">${p.name}</div>
+        <div class="admin-prod-price">${p.price} ريال</div>
+        <div class="admin-prod-cat">${p.cat}</div>
+      </div>
+      <button class="del-prod-btn" onclick="deleteProduct(${p.id})">🗑</button>
+    </div>`).join('');
+}
+
+// ── Service Worker ──
+if('serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+
+updateCartCount();renderProducts();
+</script>
+</body>
+</html>
